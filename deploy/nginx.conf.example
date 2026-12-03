@@ -1,0 +1,39 @@
+# Example Nginx settings for ONE domain that serves both the React site and the API.
+# Replace yourdomain.com and the paths, then run:  sudo nginx -t && sudo systemctl reload nginx
+#
+# Because the site and the API share a domain, the login cookie works with the default
+# COOKIE_SAMESITE=lax, and no extra CORS setup is needed.
+
+server {
+    listen 80;
+    server_name yourdomain.com;
+
+    # React build:  cd frontend/frontend && npm run build   (copy the "dist" folder here)
+    root /var/www/blogspace/dist;
+    index index.html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # API, uploaded images and the share pages go to Node
+    location /api/     { proxy_pass http://127.0.0.1:5000; include /etc/nginx/proxy_params; }
+    location /uploads/ { proxy_pass http://127.0.0.1:5000; include /etc/nginx/proxy_params; }
+    location /share/   { proxy_pass http://127.0.0.1:5000; include /etc/nginx/proxy_params; }
+
+    # Search engine files are created by the backend, so they always match the database
+    location = /sitemap.xml { proxy_pass http://127.0.0.1:5000/sitemap.xml; include /etc/nginx/proxy_params; }
+    location = /robots.txt  { proxy_pass http://127.0.0.1:5000/robots.txt;  include /etc/nginx/proxy_params; }
+
+    # Files made by Vite have a hash in the name, so browsers can keep them for a long time
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Every other address is a React page
+    location / {
+        try_files $uri /index.html;
+    }
+}
+
+# After the site works on http, add https with Let's Encrypt:  sudo certbot --nginx -d yourdomain.com
