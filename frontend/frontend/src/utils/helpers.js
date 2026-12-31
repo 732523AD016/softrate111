@@ -117,7 +117,7 @@ export async function apiRequest(path, { method = "GET", body, auth = false } = 
         method,
         headers,
         body: payload,
-        credentials: "include" // sends the login cookie
+        credentials: "include" 
     });
     const data = await response.json().catch(() => ({}));
 

@@ -17,7 +17,7 @@ import {
     makeSlug
 } from "../utils/helpers";
 
-const TRUSTED_VIDEO_SITES = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com)\//;
+const TRUSTED_VIDEO_SITES = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com)\
 
 DOMPurify.addHook("afterSanitizeAttributes", (node) => {
     if (node.tagName === "IMG") {

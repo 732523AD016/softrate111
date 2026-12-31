@@ -21,7 +21,6 @@ const tags = [
   "Digital Marketing"
 ];
 
-// Creates the first admin when ADMIN_EMAIL and ADMIN_PASSWORD are set in .env
 async function createAdmin() {
   const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 

@@ -18,7 +18,7 @@ async function loadSettings() {
 
 function checkSettings(body) {
   for (const field of URL_FIELDS) {
-    if (body[field] && !/^https?:\/\//i.test(body[field])) {
+    if (body[field] && !/^https?:\/\
       throw new HttpError(400, "Social links must start with http:// or https://");
     }
   }

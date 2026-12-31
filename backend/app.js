@@ -35,7 +35,7 @@ app.use(
       }
       callback(new HttpError(403, "This website is not allowed to use the API"));
     },
-    credentials: true // lets the browser send the login cookie
+    credentials: true 
   })
 );
 
@@ -89,7 +89,7 @@ app.use("/api/auth/register", authLimiter);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/blogs", postRoutes);
-app.use("/api/posts", postRoutes); // old address, kept so nothing breaks
+app.use("/api/posts", postRoutes); 
 app.use("/api/admin", adminRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/tags", tagRoutes);

@@ -2,7 +2,7 @@ const multer = require("multer");
 const HttpError = require("../utils/httpError");
 const { looksLikeImage, saveAsWebp } = require("../utils/imageProcessor");
 
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5 MB
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 const multerUpload = multer({

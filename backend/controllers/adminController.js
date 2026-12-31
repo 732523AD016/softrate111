@@ -91,7 +91,6 @@ async function toggleFeatured(req, res) {
   res.json({ isFeatured: post.isFeatured });
 }
 
-
 async function getAuthors(req, res) {
   const authors = await User.find({ role: { $in: ["editor", "admin"] } })
     .select("-password")
@@ -121,7 +120,6 @@ async function updateAuthor(req, res) {
     throw error;
   }
 }
-
 
 async function getMessages(req, res) {
   const messages = await Message.find().sort({ createdAt: -1 }).limit(200);
